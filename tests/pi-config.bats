@@ -77,7 +77,7 @@ setup() {
       | ($m["glm5.3-flash"]      == {"contextWindow":1000000,"maxTokens":131072})
       and ($m["deepseek-v4-flash"] == {"contextWindow":1000000,"maxTokens":384000})
       and ($m["qwen3.8-flash"]     == {"contextWindow":1048576,"maxTokens":131072})
-      and ($m["qwen3.6"]           == {"contextWindow":262144,"maxTokens":65536})
+      and ($m["qwen4-35b-a3b"]           == {"contextWindow":262144,"maxTokens":65536})
       and ($m["mimo-v2.6-flash"]   == {"contextWindow":1048576,"maxTokens":131072})
       and ($m["gemma4"]            == {"contextWindow":262144,"maxTokens":32768})
     ' "$PI_MODELS"
@@ -243,7 +243,7 @@ setup() {
 @test "ai/pi/README.md documents the actual default model" {
     command -v jq >/dev/null || skip "jq not available"
     # The README advertised `nan/mimo-v2.5` while the config had shipped
-    # `qwen3.6` for who knows how long: the default is the single value a new
+    # `qwen4-35b-a3b` for who knows how long: the default is the single value a new
     # user meets first, and it was the one the doc got wrong.
     want="$(jq -r '.defaultProvider + "/" + .defaultModel' "$PI_SETTINGS")"
     got="$(grep -m1 '^Default: ' "$PI_README" | grep -o '`[^`]*`' | head -1 | tr -d '`')"
@@ -320,7 +320,7 @@ assert_absent() {
     [ -z "$diff" ] || { echo "$diff"; return 1; }
     # Pin two values by hand, so a broken derivation cannot agree with itself.
     [ "$(jq '.compaction.modelOverrides["nan/qwen3.8-flash"].reserveTokens' "$DOTFILES_DIR/ai/pi/compaction.json")" = 629146 ]
-    [ "$(jq '.compaction.modelOverrides["nan/qwen3.6"].reserveTokens' "$DOTFILES_DIR/ai/pi/compaction.json")" = 157286 ]
+    [ "$(jq '.compaction.modelOverrides["nan/qwen4-35b-a3b"].reserveTokens' "$DOTFILES_DIR/ai/pi/compaction.json")" = 157286 ]
 }
 
 @test "ai/deploy.json merges compaction.json into pi's settings.json" {

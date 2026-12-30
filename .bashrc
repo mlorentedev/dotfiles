@@ -214,9 +214,9 @@ case "$OSTYPE" in darwin*) ;; *) alias obsidian='obsidian --no-sandbox' ;; esac
 # qq / qf: bash quick-question wrappers. `_qq_call` lives in .zsh/functions.sh
 # (REFACTOR-010, shared with zsh). Bash leaves `foo?` literal when no match
 # exists (no zsh-style nomatch error), so no `noglob` wrapper is needed here.
-#   qq -> nan/qwen3.6           (default daily, multilingual, 262K ctx)
+#   qq -> nan/qwen4-35b-a3b           (default daily, multilingual, 262K ctx)
 #   qf -> nan/deepseek-v4-flash (long-context 500K)
-qq() { _qq_call nan/qwen3.6 qq "$@"; }
+qq() { _qq_call nan/qwen4-35b-a3b qq "$@"; }
 qf() { _qq_call nan/deepseek-v4-flash qf "$@"; }
 
 # oc / ocfull moved to .zsh/functions.sh (REFACTOR-010, shared bash/zsh core).

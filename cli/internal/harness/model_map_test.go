@@ -239,8 +239,8 @@ func TestModelMapConsumerClasses(t *testing.T) {
 		if err != nil {
 			t.Fatalf("ResolveTier(top, gemini): %v", err)
 		}
-		if got != "gemini-4-argon-high" {
-			t.Errorf("top/gemini = %q, want gemini-4-argon-high", got)
+		if got != "gemini-4-neon-xhigh" {
+			t.Errorf("top/gemini = %q, want gemini-4-neon-xhigh", got)
 		}
 		// Since 2026-11-14 agy serves a Pro slot again (#3471), so top and mid
 		// are distinct ids: a map that collapses them has lost the tier.
@@ -277,7 +277,7 @@ func TestModelMapBudgetIsDeclarationOnly(t *testing.T) {
 		"glm5.3-flash":      7,
 		"qwen3.8-flash":     7,
 		"mimo-v2.6-flash":   5,
-		"qwen3.6":           5,
+		"qwen4-35b-a3b":     5,
 		"gemma4":            5,
 	}
 	if len(b.ModelConcurrency) != len(wantModelConcurrency) {

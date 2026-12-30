@@ -111,7 +111,7 @@ func TestGuardRejectsAnUnresolvablePin(t *testing.T) {
 	}
 	// And the control: a live one still passes, so the check is not simply
 	// failing everything.
-	if got := Check(p, "nan/qwen3.6", qualified, bare); got != VerdictOK {
+	if got := Check(p, "nan/qwen4-35b-a3b", qualified, bare); got != VerdictOK {
 		t.Errorf("a live id must be VerdictOK, got %v", got)
 	}
 }

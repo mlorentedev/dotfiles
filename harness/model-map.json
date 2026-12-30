@@ -66,7 +66,7 @@
         "glm5.3-flash": 7,
         "qwen3.8-flash": 7,
         "mimo-v2.6-flash": 5,
-        "qwen3.6": 5,
+        "qwen4-35b-a3b": 5,
         "gemma4": 5
       },
       "concurrency_note": "base plan: per-model caps below (premium: 10 for the 7s); a key-wide limit is undocumented and was hit once in two measured runs (2026-11-10)",
@@ -80,7 +80,7 @@
         "pr-agent-ci"
       ],
       "probe": "env:NAN_API_KEY",
-      "why": "Reasoning-class models billed from one credit pool per account (qwen3.6 and gemma4 spend none; rates in ai/nan/README.md). The pool CI and the TUI both draw from, which is why the reserve exists."
+      "why": "Reasoning-class models billed from one credit pool per account (qwen4-35b-a3b and gemma4 spend none; rates in ai/nan/README.md). The pool CI and the TUI both draw from, which is why the reserve exists."
     },
     "claude": {
       "auth": "subscription",
@@ -143,23 +143,23 @@
     "top": {
       "claude": "opus",
       "copilot": "claude-opus-5",
-      "gemini": "gemini-4-argon-high",
-      "$comment_gemini": "Gemini 4 Argon fills the Pro slot: `agy models` (agy 1.5.8, 2026-11-14) serves gemini-4-argon-{low,medium,high}; Argon at High cleared the first bar of the reviewer pool's admission, the planted defect, in 50 s (#3471); it is not admitted to the pool, whose Google arm is Hydrogen on both bars (#3476, #3482): this tier is agy's interactive top, not the review gate. From 2026-10 to 2026-11-14 agy served no Pro tier, so top named the mid id, gemini-3.8-flash-high; the older gemini-3.1-pro-high was rejected at startup (#2385, #902)."
+      "gemini": "gemini-4-neon-xhigh",
+      "$comment_gemini": "Gemini 4 Neon is agy's Pro/Ultra flagship: `agy models` (antigravity, 2026-12) serves gemini-4-neon-{low,medium,high,xhigh}. Neon at xhigh replaced Argon at High on 2026-12-23 (#3629), the day Argon became Enterprise-only and stopped answering on the operator's Pro plan; this tier is agy's interactive top, not the review gate — the pool's Google arm stays Hydrogen on both bars (#3476, #3482). From 2026-10 to 2026-11-14 agy served no Pro tier, so top named the mid id, gemini-3.8-flash-high; the older gemini-3.1-pro-high was rejected at startup (#2385, #902)."
     },
     "mid": {
       "claude": "sonnet",
       "copilot": "gpt-5.6-sol",
       "gemini": "gemini-4-hydrogen-high",
       "nan": "deepseek-v4-flash",
-      "opencode": "qwen3.6-plus",
+      "opencode": "glm5.3-flash",
       "$comment_gemini": "agy's interactive default, routed 2026-10-01 so the pin in ai/agy/settings.json resolves (HARNESS-067 round-1 finding 1, #902). Gemini 4 Hydrogen is the Flash successor: `agy models` (agy 1.5.8, 2026-11-14) lists gemini-4-hydrogen-{low,medium,high,xhigh}, agy writes the picker label `Gemini 4 Hydrogen (High)`, and Hydrogen at High passed the reviewer pool's admission bar in 66 s (#3471) and a full AI-055 review replay in 450 s (#3476, the pool's Google arm since #3482). Moved from gemini-3.8-flash-high on 2026-11-14 (AI-057, #3471; that id came from 3.7 by the owner on 2026-10-09, #902). Compile-time only: no chain carries it, so `dotf agent run` dispatch is unchanged."
     },
     "low": {
       "claude": "haiku",
       "copilot": "gpt-5.4-mini",
-      "nan": "qwen3.6",
+      "nan": "qwen4-35b-a3b",
       "$comment_copilot": "copilot ids measured 2026-08-29 on the Windows work box against Copilot CLI 1.0.81 (#1170): a custom agent's .agent.md frontmatter `model:` IS read (a bogus id warns and falls back to the seat default; `--model` with a bogus id is a hard error), so render: agent-md is right; `copilot --model <id> -p` answered for claude-opus-5, claude-sonnet-5, claude-haiku-4.5, gpt-5.4-mini and gpt-5.6-sol (the seat default). Note the dotted spelling (claude-haiku-4.5), unlike the Anthropic API ids the claude pool resolves to. Seat-scoped: another seat may accept a different set; re-measure there before trusting these.",
-      "$comment": "qwen3.6 is the low tier since 2026-09-26 (AI-044, #1762). Since 2026-11 NaN bills chat models from one credit pool, and qwen3.6 draws no credits at all, while qwen3.8-flash is the priciest flash per token. Rates: ai/nan/README.md."
+      "$comment": "qwen4-35b-a3b is the low tier since 2026-12-23 (AI-058, #3629), replacing the 262K predecessor NaN retired that day. Since 2026-11 NaN bills chat models from one credit pool, and qwen4-35b-a3b draws no credits at all (a membership model, like gemma4), while qwen3.8-flash is the priciest flash per token. Rates: ai/nan/README.md."
     }
   },
   "chains": {
@@ -172,7 +172,7 @@
       "nan:mimo-v2.6-flash"
     ],
     "low": [
-      "nan:qwen3.6",
+      "nan:qwen4-35b-a3b",
       "nan:glm5.3-flash",
       "claude:haiku"
     ]

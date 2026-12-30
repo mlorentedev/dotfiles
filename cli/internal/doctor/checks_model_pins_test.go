@@ -55,7 +55,7 @@ func pinRun(t *testing.T, sys *System, cfg *Config) string {
 // AC5 — a deployed catalog id that is a frozen snapshot of a live model is
 // reported. This is the exact value measured on the real machine 2026-08-26.
 func TestModelPinsReportsAFrozenSnapshot(t *testing.T) {
-	sys, cfg, _ := pinFixture(t, "qwen3.6", []string{"nan/qwen3.6", "nan/deepseek-v4-flash-0731"})
+	sys, cfg, _ := pinFixture(t, "qwen4-35b-a3b", []string{"nan/qwen4-35b-a3b", "nan/deepseek-v4-flash-0731"})
 	out := pinRun(t, sys, cfg)
 
 	if !strings.Contains(out, "deepseek-v4-flash-0731") {
@@ -72,7 +72,7 @@ func TestModelPinsReportsAFrozenSnapshot(t *testing.T) {
 // AC6 — a retired provider reads differently from an unresolvable model id,
 // because they are different problems with different fixes.
 func TestModelPinsDistinguishesARetiredProvider(t *testing.T) {
-	sys, cfg, _ := pinFixture(t, "qwen3.6", []string{"nan/qwen3.6", "openrouter/minimax/minimax-m3"})
+	sys, cfg, _ := pinFixture(t, "qwen4-35b-a3b", []string{"nan/qwen4-35b-a3b", "openrouter/minimax/minimax-m3"})
 	out := pinRun(t, sys, cfg)
 
 	if !strings.Contains(out, "retired") {
@@ -91,8 +91,8 @@ func TestModelPinsDistinguishesARetiredProvider(t *testing.T) {
 // check reported every unrouted catalog id, which would have fired on all three
 // — the very failure the registry's own $comment warns against.
 func TestModelPinsDoesNotReportAnUnroutedCatalogModel(t *testing.T) {
-	sys, cfg, _ := pinFixture(t, "qwen3.6", []string{
-		"nan/qwen3.6", "nan/gemma4", "nan/qwen3.8-flash", "nan/glm5.3-flash",
+	sys, cfg, _ := pinFixture(t, "qwen4-35b-a3b", []string{
+		"nan/qwen4-35b-a3b", "nan/gemma4", "nan/qwen3.8-flash", "nan/glm5.3-flash",
 	})
 	out := pinRun(t, sys, cfg)
 
@@ -109,7 +109,7 @@ func TestModelPinsDoesNotReportAnUnroutedCatalogModel(t *testing.T) {
 // A dead SCALAR routing pin fails rather than warns: it decides what a real
 // session runs on.
 func TestModelPinsFailsOnADeadDefaultModel(t *testing.T) {
-	sys, cfg, _ := pinFixture(t, "deepseek-v4-flash-0731", []string{"nan/qwen3.6"})
+	sys, cfg, _ := pinFixture(t, "deepseek-v4-flash-0731", []string{"nan/qwen4-35b-a3b"})
 	out := pinRun(t, sys, cfg)
 
 	if !strings.Contains(out, "[FAIL]") {
@@ -125,7 +125,7 @@ func TestModelPinsFailsOnADeadDefaultModel(t *testing.T) {
 // routing registry declares" read as "the model does not exist", while NaN
 // lists it and the map had unrouted it on purpose (AI-044, #1762).
 func TestModelPinsSaysAnUnroutedDefaultIsUnroutedNotMissing(t *testing.T) {
-	sys, cfg, _ := pinFixture(t, "qwen3.8-flash", []string{"nan/qwen3.6"})
+	sys, cfg, _ := pinFixture(t, "qwen3.8-flash", []string{"nan/qwen4-35b-a3b"})
 	out := pinRun(t, sys, cfg)
 
 	if !strings.Contains(out, "[FAIL]") {
@@ -145,7 +145,7 @@ func TestModelPinsSaysAnUnroutedDefaultIsUnroutedNotMissing(t *testing.T) {
 // it reads is pi's own runtime state and repairing it is an open question, not a
 // default.
 func TestModelPinsNeverWrites(t *testing.T) {
-	sys, cfg, settings := pinFixture(t, "qwen3.6", []string{
+	sys, cfg, settings := pinFixture(t, "qwen4-35b-a3b", []string{
 		"nan/deepseek-v4-flash-0731", "openrouter/minimax/minimax-m3",
 	})
 	before, err := os.ReadFile(settings)
@@ -179,7 +179,7 @@ func TestModelPinsNeverWrites(t *testing.T) {
 
 // AC7's doctor half — an unreadable registry is a loud FAIL, never a clean sweep.
 func TestModelPinsFailsLoudlyWithoutARegistry(t *testing.T) {
-	sys, _, _ := pinFixture(t, "qwen3.6", []string{"nan/qwen3.6"})
+	sys, _, _ := pinFixture(t, "qwen4-35b-a3b", []string{"nan/qwen4-35b-a3b"})
 	out := pinRun(t, sys, &Config{DotfilesDir: t.TempDir()})
 
 	if !strings.Contains(out, "[FAIL]") {
@@ -194,7 +194,7 @@ func TestModelPinsFailsLoudlyWithoutARegistry(t *testing.T) {
 
 // An absent deployed file is a SKIP, not a failure: not every machine runs pi.
 func TestModelPinsSkipsWhenNotDeployed(t *testing.T) {
-	sys, cfg, settings := pinFixture(t, "qwen3.6", []string{"nan/qwen3.6"})
+	sys, cfg, settings := pinFixture(t, "qwen4-35b-a3b", []string{"nan/qwen4-35b-a3b"})
 	if err := os.Remove(settings); err != nil {
 		t.Fatal(err)
 	}
@@ -210,10 +210,10 @@ func TestModelPinsSkipsWhenNotDeployed(t *testing.T) {
 // inspecting less than it claims, so it fails, as it does in the repo half, and
 // the run makes no clean claim.
 func TestModelPinsFailsOnARottedLocatorAndClaimsNothingClean(t *testing.T) {
-	sys, cfg, settings := pinFixture(t, "qwen3.6", []string{"nan/qwen3.6"})
+	sys, cfg, settings := pinFixture(t, "qwen4-35b-a3b", []string{"nan/qwen4-35b-a3b"})
 	// pi rewrote the file without `defaultModel`: that pin now locates nothing,
 	// while `enabledModels[]` still resolves.
-	if err := os.WriteFile(settings, []byte(`{"enabledModels":["nan/qwen3.6"]}`), 0o644); err != nil {
+	if err := os.WriteFile(settings, []byte(`{"enabledModels":["nan/qwen4-35b-a3b"]}`), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	out := pinRun(t, sys, cfg)

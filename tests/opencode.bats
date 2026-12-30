@@ -142,9 +142,9 @@ setup() {
     [ -z "$output" ] || { echo "ollama is still declared: $output"; false; }
 }
 
-@test "opencode.jsonc default model is nan/glm5.3-flash, and titles use unmetered qwen3.6 (AI-044)" {
+@test "opencode.jsonc default model is nan/glm5.3-flash, and titles use unmetered qwen4-35b-a3b (AI-044)" {
     grep -qE '^  "model":\s*"nan/glm5.3-flash"' "$OPENCODE_CFG"
-    grep -qE '^  "small_model":\s*"nan/qwen3.6"' "$OPENCODE_CFG"
+    grep -qE '^  "small_model":\s*"nan/qwen4-35b-a3b"' "$OPENCODE_CFG"
 }
 
 # AI-044 (#1762) / #1772: opencode's NaN context windows must match pi's. Since
@@ -152,7 +152,7 @@ setup() {
 # against the installed package in tests/pi-nan-package.bats.
 
 @test "opencode.jsonc exposes 6 chat NaN models (non-chat models intentionally excluded - opencode schema rejects 'embedding' modality)" {
-    for m in deepseek-v4-flash qwen3.6 gemma4 mimo-v2.6-flash qwen3.8-flash glm5.3-flash; do
+    for m in deepseek-v4-flash qwen4-35b-a3b gemma4 mimo-v2.6-flash qwen3.8-flash glm5.3-flash; do
         grep -qE "\"$m\":" "$OPENCODE_CFG" || { echo "missing chat model $m" >&2; false; }
     done
     # Non-chat models must NOT appear (would break config load)
@@ -168,7 +168,7 @@ want = {
     "glm5.3-flash": (1000000, 131072),
     "deepseek-v4-flash": (1000000, 384000),
     "qwen3.8-flash": (1048576, 131072),
-    "qwen3.6": (262144, 65536),
+    "qwen4-35b-a3b": (262144, 65536),
     "mimo-v2.6-flash": (1048576, 131072),
     "gemma4": (262144, 32768),
 }
@@ -194,7 +194,7 @@ src = "".join(line for line in text.splitlines(True) if not line.lstrip().starts
 models = json.loads(re.sub(r",(\s*[}\]])", r"\1", src))["provider"]["nan"]["models"]
 want = {
     "glm5.3-flash": {"fast": "low", "thinking": "high"},
-    "qwen3.6": {"fast": "none", "thinking": "high"},
+    "qwen4-35b-a3b": {"fast": "none", "thinking": "high"},
     "gemma4": {"fast": "none", "thinking": "high"},
 }
 bad = []

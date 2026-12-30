@@ -45,9 +45,9 @@ alias oclog='tail -F "$(ls -t ~/.local/share/opencode/log/*.log | head -1)" | gr
 # qq / qf: zsh quick-question wrappers. `_qq_call` lives in .zsh/functions.sh
 # (REFACTOR-010, shared with bash). Wrapped in `noglob` so `qq por que tardas?`
 # works without quotes -- zsh would otherwise glob-expand the trailing `?`.
-#   qq -> nan/qwen3.6           (default daily, multilingual, ES-friendly, 262K ctx)
+#   qq -> nan/qwen4-35b-a3b           (default daily, multilingual, ES-friendly, 262K ctx)
 #   qf -> nan/deepseek-v4-flash (long-context 500K, autocomplete / large transforms)
-alias qq='noglob _qq_call nan/qwen3.6 qq'
+alias qq='noglob _qq_call nan/qwen4-35b-a3b qq'
 alias qf='noglob _qq_call nan/deepseek-v4-flash qf'
 
 # dbg: deepseek-v4-flash con reasoning chain VISIBLE (opencode TUI lo oculta

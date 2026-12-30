@@ -8,9 +8,9 @@
 //
 // Model Tier (per AGENTS.md "Model Selection"). Since 2026-11 NaN bills every
 // chat model from one pool of credits per billing period, priced per model and
-// token type (ai/nan/README.md); qwen3.6 and gemma4 draw no credits at all.
+// token type (ai/nan/README.md); qwen4-35b-a3b and gemma4 draw no credits at all.
 //   Default + plan: nan/glm5.3-flash  — 1M, NaN's recommendation for coding agents.
-//   Titles (small_model): nan/qwen3.6 — 262K, draws no credits; titles are the
+//   Titles (small_model): nan/qwen4-35b-a3b — 262K, draws no credits; titles are the
 //                                       highest-volume, lowest-value calls.
 //   Long-context / general: nan/deepseek-v4-flash (via `qf`) — 1M.
 //   Picker only: nan/qwen3.8-flash (the priciest flash per token), nan/gemma4,
@@ -24,7 +24,7 @@
 //   Embeddings / Audio: qwen3-embedding, kokoro (TTS), whisper (STT) — not
 //                       chat-routable (use curl / OpenAI SDK directly).
 //   Frontier on-demand: openrouter/* (PAYG) — Opus / Sonnet / GPT.
-// Selection: TUI `/models` picker. Wrappers `qq` (nan/qwen3.6) / `qf` (nan/deepseek-v4-flash)
+// Selection: TUI `/models` picker. Wrappers `qq` (nan/qwen4-35b-a3b) / `qf` (nan/deepseek-v4-flash)
 //            in .zsh/aliases.zsh + .bashrc + powershell/profile.ps1.
 {
   "$schema": "https://opencode.ai/config.json",
@@ -33,9 +33,9 @@
   "lsp": false,
   "snapshot": false,
   "instructions": ["{env:HOME}/.config/opencode/AGENTS.md"],
-  // Explicit fast model for title generation — avoids fallback delay. qwen3.6
+  // Explicit fast model for title generation — avoids fallback delay. qwen4-35b-a3b
   // draws no NaN credits, so the most frequent calls spend none.
-  "small_model": "nan/qwen3.6",
+  "small_model": "nan/qwen4-35b-a3b",
   // Default = NaN's coding model (matches the tier comment above). deepseek-v4-flash
   // stays the long-context option via the `qf` wrapper.
   "model": "nan/glm5.3-flash",
@@ -105,8 +105,8 @@
             "output": ["text"]
           }
         },
-        "qwen3.6": {
-          "name": "Qwen 3.6 (Alibaba - 262K)",
+        "qwen4-35b-a3b": {
+          "name": "Qwen4 35B A3B (Alibaba - 262K)",
           "interleaved": { "field": "reasoning_content" },
           "limit": {
             "context": 262144,

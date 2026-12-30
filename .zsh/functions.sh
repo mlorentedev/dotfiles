@@ -143,7 +143,7 @@ getcertnames() {
 
 # _qq_call <model> <name> <prompt...>: one-shot opencode quick question. Each
 # invocation is a fresh session; for follow-ups use `opencode run -c` or the TUI.
-#   qq -> nan/qwen3.6           (default daily, multilingual, 262K ctx)
+#   qq -> nan/qwen4-35b-a3b           (default daily, multilingual, 262K ctx)
 #   qf -> nan/deepseek-v4-flash (long-context 500K, large transforms)
 _qq_call() {
     local model="$1" name="$2"; shift 2

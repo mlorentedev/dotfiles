@@ -61,7 +61,7 @@ func TestHarnessResolveTier(t *testing.T) {
 			name:        "a harness keyed by harness rather than by pool",
 			tier:        "mid",
 			harnessName: "opencode",
-			wantStdout:  "qwen3.6-plus",
+			wantStdout:  "glm5.3-flash",
 		},
 		{
 			name:        "mid tier for the harness with all three",

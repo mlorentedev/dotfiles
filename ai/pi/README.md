@@ -56,7 +56,7 @@ Docs: <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs
 
 `npm:@gtrabanco/pi-nan-provider` (`packages.json`, AI-046) registers pi's `nan`
 provider from a build-time snapshot merged with NaN's live `/models`. It also
-drops cross-model reasoning replays that would overflow `qwen3.6`'s 262K window
+drops cross-model reasoning replays that would overflow `qwen4-35b-a3b`'s 262K window
 on a model switch, and retries truncated streams.
 
 - **The key** reaches it the way it reaches every pi provider: `NAN_API_KEY`
@@ -110,7 +110,7 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent@<PI_VERSION>
 
 NaN only, billed from NaN's credit pool, with no paid OpenRouter fallback in the picker.
 
-- **NaN** (primary): `glm5.3-flash`, `deepseek-v4-flash`, `qwen3.8-flash`, `qwen3.6`, `mimo-v2.6-flash`, `gemma4`, `kimi-k3.1-pro`, `qwen3.8-max`, `deepseek-v4-pro`, `hy4`
+- **NaN** (primary): `glm5.3-flash`, `deepseek-v4-flash`, `qwen3.8-flash`, `qwen4-35b-a3b`, `mimo-v2.6-flash`, `gemma4`, `kimi-k3.1-pro`, `qwen3.8-max`, `deepseek-v4-pro`, `hy4`
 
 The last four are NaN's larger models (#3417). They spend credits 5 to 20 times faster than the flash models, so they are in the picker for a deliberate choice, not in any default or route; routing them is #3273. `glm5.3` stays out: its own 400M-tokens-per-4h window answers `429`, and nothing can watch it (`ai/nan/README.md`).
 

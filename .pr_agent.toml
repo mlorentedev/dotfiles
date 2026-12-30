@@ -63,7 +63,7 @@ model = "openai/deepseek-v4-flash"
 # matters, because the workflow's "exactly one secret" guard is deliberate.
 #
 # This does NOT reopen the contradiction review-attestation.json flags on #786.
-# That one is specific: #786 proposed qwen3.6, which reviewer-pool.json excludes
+# That one is specific: #786 proposed a latency-optimised daily model, which reviewer-pool.json excludes
 # BY NAME on the grounds that "a reviewer that PASSes cheaply is worse than no
 # gate". mimo-v2.6-flash is excluded by neither name nor class — the pool's line is
 # drawn around the latency-optimised daily models, and the local capability
@@ -71,7 +71,7 @@ model = "openai/deepseek-v4-flash"
 #
 #   deepseek-v4-flash  1,048,576 ctx  reasoning
 #   mimo-v2.6-flash    1,048,576 ctx  reasoning
-#   qwen3.6              262,144 ctx
+#   qwen4-35b-a3b              262,144 ctx
 #   gemma4               262,144 ctx
 #
 # Stated honestly: that is a profile match, not a benchmark. An earlier version
@@ -106,7 +106,7 @@ model = "openai/deepseek-v4-flash"
 fallback_models = ["openai/glm5.3-flash", "openai/mimo-v2.6-flash"]
 
 # Cheap passes only — descriptions and commit summaries, never the review.
-model_weak = "openai/qwen3.6"
+model_weak = "openai/qwen4-35b-a3b"
 
 # NaN models are absent from LiteLLM's registry, so the token budget must be
 # stated explicitly or LiteLLM assumes a small default and truncates the diff.

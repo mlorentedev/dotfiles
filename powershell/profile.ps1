@@ -56,7 +56,7 @@ if (Get-Command opencode -ErrorAction SilentlyContinue) {
 
     # qq / qf: one-shot quick-question wrappers. Mirrors .zsh/aliases.zsh and
     # .bashrc. One-shot: each call is a fresh session.
-    #   qq -> nan/qwen3.6           (default daily, multilingual, 262K ctx)
+    #   qq -> nan/qwen4-35b-a3b           (default daily, multilingual, 262K ctx)
     #   qf -> nan/deepseek-v4-flash (long-context 500K)
     # Note: '??' is the null-coalescing operator in PowerShell 7+, so the
     # name 'qq' is the cross-platform compromise (works in bash, zsh, pwsh).
@@ -65,7 +65,7 @@ if (Get-Command opencode -ErrorAction SilentlyContinue) {
             Write-Error 'usage: qq <consulta libre>'
             return
         }
-        opencode run -m nan/qwen3.6 ($args -join ' ')
+        opencode run -m nan/qwen4-35b-a3b ($args -join ' ')
     }
     function qf {
         if ($args.Count -eq 0) {

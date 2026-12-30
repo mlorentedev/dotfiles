@@ -14,7 +14,7 @@
           "contextWindow": 1048576,
           "maxTokens": 131072
         },
-        "qwen3.6": {
+        "qwen4-35b-a3b": {
           "contextWindow": 262144,
           "maxTokens": 65536
         },
