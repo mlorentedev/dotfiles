@@ -1,0 +1,37 @@
+[
+  {
+    "id": "AI-058-model-rotation-f1",
+    "behavior": "AC1: no qwen3.6 id remains in any live routing/config file (only archived specs and historical prose may name it)",
+    "verification": "! grep -rn --include='*.json' --include='*.jsonc' --include='*.toml' --include='*.zsh' --include='*.ps1' --include='*.sh' --include='*.conf' 'qwen3.6' harness/model-map.json .pr_agent.toml ai/opencode/opencode.jsonc .zsh/aliases.zsh .bashrc powershell/profile.ps1 ai/pi/settings.json ai/pi/models.json ai/pi/compaction.json ai/pi/nan-package-windows.json 2>/dev/null",
+    "state": "pending",
+    "evidence": ""
+  },
+  {
+    "id": "AI-058-model-rotation-f2",
+    "behavior": "AC2: qwen4-35b-a3b present in map concurrency, tiers.low.nan, chains.low and every formerly-qwen3.6 file",
+    "verification": "grep -q 'qwen4-35b-a3b' harness/model-map.json .pr_agent.toml ai/opencode/opencode.jsonc .zsh/aliases.zsh .bashrc powershell/profile.ps1 ai/pi/settings.json ai/pi/models.json ai/pi/compaction.json ai/pi/nan-package-windows.json",
+    "state": "pending",
+    "evidence": ""
+  },
+  {
+    "id": "AI-058-model-rotation-f3",
+    "behavior": "AC3: dotf harness resolve-tier mid opencode prints glm5.3-flash",
+    "verification": "test \"$(dotf harness resolve-tier mid --harness opencode --repo-root .)\" = \"glm5.3-flash\"",
+    "state": "pending",
+    "evidence": ""
+  },
+  {
+    "id": "AI-058-model-rotation-f4",
+    "behavior": "AC4: tiers.top.gemini is gemini-4-neon-xhigh and no gemini-4-argon-high remains",
+    "verification": "grep -q '\"gemini\": \"gemini-4-neon-xhigh\"' harness/model-map.json && ! grep -q 'gemini-4-argon-high' harness/model-map.json",
+    "state": "pending",
+    "evidence": ""
+  },
+  {
+    "id": "AI-058-model-rotation-f5",
+    "behavior": "AC5: the cli test suite passes",
+    "verification": "cd cli && go test ./... 2>&1 | tail -5",
+    "state": "pending",
+    "evidence": ""
+  }
+]

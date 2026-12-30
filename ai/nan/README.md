@@ -12,7 +12,7 @@
 | Base URL | `https://api.nan.builders/v1` |
 | Auth header | `Authorization: Bearer sk-...` |
 | API style | OpenAI-compatible (chat, embeddings, audio, completions, responses) |
-| Rate limit | 60 requests/minute per key, shared by every model · 1.5M tokens/minute for deepseek-v4-flash, mimo-v2.6-flash, qwen3.6 and gemma4 · simultaneous requests per model: 7 on the base plan (10 on premium) for glm5.3, glm5.3-flash, deepseek-v4-flash and qwen3.8-flash, 5 for mimo-v2.6-flash, qwen3.6 and gemma4; the larger models are undocumented (kimi-k3.1-pro measured at 6 on 2026-11-10) |
+| Rate limit | 60 requests/minute per key, shared by every model · 1.5M tokens/minute for deepseek-v4-flash, mimo-v2.6-flash, qwen4-35b-a3b and gemma4 · simultaneous requests per model: 7 on the base plan (10 on premium) for glm5.3, glm5.3-flash, deepseek-v4-flash and qwen3.8-flash, 5 for mimo-v2.6-flash, qwen4-35b-a3b and gemma4; the larger models are undocumented (kimi-k3.1-pro measured at 6 on 2026-11-10) |
 | Credits | One pool for every chat model, refilled each billing period: 7,000 credits on the inference plan, 20,000 on premium, then purchased credit packs. Out of credits answers `402`. Balance: the dashboard only. `GET /v1/usage` reports raw tokens per model over 30 rolling days, with no cached split and no credits |
 | Pricing | Subscription plus a per-model, per-token-type credit rate (input, cached input, output): https://cloud.nan.builders/tokens. Cached input is 5-50x cheaper than fresh input |
 
@@ -31,8 +31,8 @@ input rate.
 | `deepseek-v4-flash` | 1M | 10.5 / 0.21 / 42 | 1.1 | pi default; long-context via `qf`; PR-Agent review pool |
 | `mimo-v2.6-flash` | 1M | 7 / 0.14 / 14 | 0.6 | the cheapest flash; PR-Agent review pool member. Replaced `mimo-v2.5`, which NaN retired 2026-09-30 (AI-045, #1763) |
 | `qwen3.8-flash` | 1M | 7.5 / 0.8 / 23.5 | 1.9 | picker only: the priciest flash per token (AI-044, #1762 moved it off the default) |
-| `qwen3.6` | 262K | no credits | 0 | `qq` quick questions; opencode titles (`small_model`); `model-map` low tier. NaN calls it previous generation; it still answers |
-| `gemma4` | 262K | no credits | 0 | A/B candidate vs qwen3.6 |
+| `qwen4-35b-a3b` | 262K | no credits | 0 | `qq` quick questions; opencode titles (`small_model`); `model-map` low tier. no-credit membership model, like gemma4 |
+| `gemma4` | 262K | no credits | 0 | A/B candidate vs qwen4-35b-a3b |
 | `hy4` | 1M | 41.7 / 2.1 / 125 | 5.5 | larger model, picker only; 64K output |
 | `deepseek-v4-pro` | 1M | 66 / 2.2 / 198 | 7.7 | larger model, picker only; text only; reasons always (no disable alias) |
 | `glm5.3` | 1M | 49 / 1.05 / 154 | 11.5 | larger model, not configured: its own 400M-tokens-per-rolling-4h window answers `429`, and nothing can watch it |
@@ -97,7 +97,7 @@ exec zsh   # or: . ~/.bashrc
 ```bash
 # OpenCode TUI: NaN should appear in /models picker
 oc
-# /models  → select nan/qwen3.6
+# /models  → select nan/qwen4-35b-a3b
 
 # Quick-question alias (shell-agnostic: zsh, bash, pwsh):
 qqn "explica brevemente qué es zigzag"
@@ -106,7 +106,7 @@ qqn "explica brevemente qué es zigzag"
 curl https://api.nan.builders/v1/chat/completions \
   -H "Authorization: Bearer $NAN_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"qwen3.6","messages":[{"role":"user","content":"ping"}],"max_tokens":50}'
+  -d '{"model":"qwen4-35b-a3b","messages":[{"role":"user","content":"ping"}],"max_tokens":50}'
 ```
 
 ## How it's wired in this repo
@@ -123,8 +123,8 @@ Empirically measured with `scripts/nan-bench.sh` (2026-05-25):
 
 | Task | Tool / model | Wall |
 |---|---|---|
-| Coding, refactor, daily Q&A | OpenCode TUI → `nan/glm5.3-flash` (**default**); `qq` → `nan/qwen3.6` | ~0.8s (measured 2026-09-26) |
-| Coding A/B vs qwen3.6 | OpenCode `/models` → `nan/gemma4` | ~0.5-1.4s |
+| Coding, refactor, daily Q&A | OpenCode TUI → `nan/glm5.3-flash` (**default**); `qq` → `nan/qwen4-35b-a3b` | ~0.8s (measured 2026-09-26) |
+| Coding A/B vs qwen4-35b-a3b | OpenCode `/models` → `nan/gemma4` | ~0.5-1.4s |
 | Async/batch jobs (no time pressure) | OpenCode `/models` / `qf` → `nan/deepseek-v4-flash` | ~3-5s (reasoning ON) |
 | Long-context >256K | OpenCode `/models` → `nan/deepseek-v4-flash` | ~3s + scales w/ input |
 | Frontier (Opus / Sonnet / GPT-4) | OpenCode `/models` → `openrouter/<frontier>` (PAYG) | varies |
@@ -135,7 +135,7 @@ Empirically measured with `scripts/nan-bench.sh` (2026-05-25):
 
 | Gotcha | Detail | Mitigation |
 |---|---|---|
-| **Thinking is controlled by `reasoning_effort`** | The accepted values are model-specific: glm5.3-flash accepts low/medium/high/max; qwen3.6 and gemma4 also accept none/minimal; deepseek-v4-flash, qwen3.8-flash and mimo-v2.6-flash accept the parameter but do not adjust depth | Use only variants the selected model can apply |
+| **Thinking is controlled by `reasoning_effort`** | The accepted values are model-specific: glm5.3-flash accepts low/medium/high/max; qwen4-35b-a3b and gemma4 also accept none/minimal; deepseek-v4-flash, qwen3.8-flash and mimo-v2.6-flash accept the parameter but do not adjust depth | Use only variants the selected model can apply |
 | **DeepSeek reserves reasoning output** | `max_tokens` below 16,384 is raised to 16,384, so a prompt inside that final slice of the context window is rejected | Leave at least 16,384 tokens of output room |
 | **Reasoning-only stream ceiling** | A stream that emits no content or tool call is closed after 60,000 reasoning characters or 420 seconds with `finish_reason: length` and a `nan_truncation` marker. The closed reasoning-only turn is not billed. | Lower `reasoning_effort` where supported or restructure the prompt |
 | **One credit pool** | Every chat model draws from the period's credits, then from credit packs; spent answers `402`. `GET /v1/usage` reports tokens, not credits, so `dotf doctor` reports usage without judging it | Read the balance on the dashboard; keep the larger models off high-volume paths |
@@ -167,7 +167,7 @@ OpenCode no expone estos como provider-level config; los inyecta por agente. Par
 | `oc /models` shows no `nan/*` entries | `~/.config/opencode/opencode.jsonc` not deployed | Re-run `./setup-linux.sh` |
 | `401 Unauthorized` from `qqn` | `$NAN_API_KEY` not exported in current shell | Reload shell (`exec zsh`), or check with `dotf secrets verify` |
 | `429 rate limit` errors during agentic loops | NaN's 60 rpm per key / per-model concurrency cap | Switch to `openrouter/<model>` for the burst, or backoff |
-| `402 Payment Required` | The period's credits and the credit packs are spent | Switch to `qwen3.6` or `gemma4` (no credits) until the period refills, or buy a pack |
+| `402 Payment Required` | The period's credits and the credit packs are spent | Switch to `qwen4-35b-a3b` or `gemma4` (no credits) until the period refills, or buy a pack |
 | `524 timeout` on `kokoro` TTS | Large audio request, NaN server timeout | Split input into shorter chunks |
 | `NAN_API_KEY` empty | Bitwarden item `nan-api-key` missing or the vault is locked | `dotf secrets verify`; see Setup §2 |
 

@@ -71,7 +71,7 @@ setup() {
 }
 
 @test "pr-agent: does not fall back to a latency-optimised model" {
-    # harness/reviewer-pool.json excludes qwen3.6 from the adversarial-review
+    # harness/reviewer-pool.json excludes qwen4-35b-a3b from the adversarial-review
     # pool by name — "a reviewer that PASSes cheaply is worse than no gate,
     # because it converts the gate into a green checkmark". #786's draft proposed
     # exactly that model as a fallback here, which would leave two files in this
@@ -101,7 +101,7 @@ setup() {
     #
     # The property: the reviewing model must be reasoning-class. The line
     # reviewer-pool.json draws is context window plus a mandatory reasoning
-    # chain — deepseek-v4-flash and mimo-v2.6-flash at 1M sit on one side, qwen3.6
+    # chain — deepseek-v4-flash and mimo-v2.6-flash at 1M sit on one side, qwen4-35b-a3b
     # and gemma4 at 262K on the other. A reviewer that PASSes cheaply is worse than
     # no gate.
     run grep -E '^model = "openai/(deepseek-v4-flash|mimo-v2\.6-flash)"' "$CFG"
@@ -682,7 +682,7 @@ if primary in fb:
 import tomllib, json, sys
 fb = tomllib.load(open('$CFG', 'rb'))['config'].get('fallback_models', [])
 pool = open('$REPO/harness/reviewer-pool.json').read()
-bad = [m for m in fb if m.split('/')[-1] in ('qwen3.6', 'gemma4')]
+bad = [m for m in fb if m.split('/')[-1] in ('qwen4-35b-a3b', 'gemma4')]
 if bad:
     print('fallback names a model the pool excludes by name: ' + repr(bad)); sys.exit(1)
 "

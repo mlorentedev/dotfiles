@@ -58,7 +58,7 @@ func mustWrite(t *testing.T, p, content string) {
 var tierMap = map[string]any{
 	"tiers": map[string]any{
 		"top": map[string]any{"claude": "opus"},
-		"mid": map[string]any{"claude": "sonnet", "opencode": "qwen3.6-plus"},
+		"mid": map[string]any{"claude": "sonnet", "opencode": "glm5.3-flash"},
 		"low": map[string]any{"claude": "haiku"},
 	},
 }
